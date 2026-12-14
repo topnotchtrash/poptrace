@@ -57,14 +57,22 @@ The first time you open Claude Code here it asks you to trust the folder; the al
 
 ## One-time GitHub setup
 
-1. Settings > Code security: enable **Secret scanning** and **Push protection**.
-2. Settings > Branches: protect `main` and require a pull request. After the first PR has run,
-   mark these checks as required: `fast checks (format, compile, unit tests)`,
+The repository is private on a free personal account. That means branch protection,
+rulesets, CodeQL and GitHub secret scanning are not available. Secrets are covered by
+gitleaks (CI on every push and PR, plus the local pre-commit hook).
+
+1. Actions > `codeql` > "..." > **Disable workflow** (CodeQL needs a paid add-on on private
+   repositories).
+2. No enforced protection on `main`, so the merge rule is yours to keep: merge a PR only when
+   these checks are green: `fast checks (format, compile, unit tests)`,
    `full checks (integration, static analysis, mutation, licenses)`, `TDD test-lock`,
-   `test-coverage docs`, `Semgrep`, `gitleaks`. Backend checks only run when `backend/` or `scripts/` change, so a
-   docs-only PR will wait on them; merge those with an admin override or leave the backend
-   checks optional until the frontend workflow exists.
+   `test-coverage docs`, `Semgrep`, `gitleaks`. Backend checks only run when `backend/`,
+   `scripts/` or `test-coverage/` change, so a docs-only PR shows only `gitleaks`. Agents
+   cannot push to `main` or merge (denied in `.claude/settings.json`).
 3. Create the label `test-change-approved` (only you apply it).
 4. Optional: add a free NVD API key as the repository secret `NVD_API_KEY` for the weekly
    dependency audit.
-5. When the repo goes private: disable `codeql.yml` and re-check Actions minutes.
+5. Watch Actions minutes: private repositories on the free plan have a monthly limit
+   (Settings > Billing). The `full checks` job (Testcontainers and PIT) is the main cost.
+6. If you upgrade to GitHub Pro or make the repo public: protect `main`, mark the checks above
+   as required, and (public only) re-enable `codeql` plus secret scanning and push protection.

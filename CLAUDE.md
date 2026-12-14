@@ -76,14 +76,20 @@ Code in `dev.poptrace.domain` is HIGH tier and is mutation tested by PIT
   migration. `ddl-auto` stays `validate`.
 - Errors returned to clients never include stack traces or internal messages.
 
-## Security and secrets (repository is PUBLIC)
+## Security and secrets (repository is private; treat it as if it were public)
+
+The repository is private on a free GitHub account, so `main` has no enforced branch
+protection and CodeQL is not available. The rules below still apply in full: the repo may go
+public later, and gitleaks and Semgrep are the only secret and security scans.
 
 - Never commit secrets, tokens, passwords, private keys or real personal data. Use environment
   variables; document new ones in `.env.example` with empty values.
 - Never print secrets or tokens in logs or test output.
 - Test data is fake. No real names, emails or company data.
-- Do not disable or weaken CI gates, SpotBugs, Semgrep, gitleaks or CodeQL. Do not add
-  exclusions to make a PR pass. If a finding is a false positive, explain it in the PR.
+- Do not disable or weaken CI gates, SpotBugs, Semgrep or gitleaks. Do not add exclusions to
+  make a PR pass. If a finding is a false positive, explain it in the PR.
+- Nothing enforces green CI before merge. Never push to `main`; every change goes through a
+  PR the human merges.
 - Never edit `.github/`, `scripts/` or `.claude/settings.json`. These are the owner's. Propose
   changes in the PR description instead. (`.claude/settings.json` also blocks this.)
 - Never merge PRs, add labels, or call the GitHub API directly.

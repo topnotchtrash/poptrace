@@ -1,0 +1,22 @@
+# Local development database. Start with: docker compose up -d
+# Values come from .env (copy .env.example to .env first). Never commit .env.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: poptrace-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-poptrace}
+      POSTGRES_USER: ${DB_USER:-poptrace}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-poptrace-local-only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - poptrace-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  poptrace-pgdata:

@@ -1,0 +1,4 @@
+# Keep LF line endings in the repo and working copy, so shell scripts run under bash on any OS.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(mvn *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(git fetch *)",
+      "Bash(git pull --ff-only *)",
+      "Bash(git switch *)",
+      "Bash(git checkout -b spec/*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push -u origin spec/*)",
+      "Bash(git push origin spec/*)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr ready *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh run view *)",
+      "Bash(gh run list *)",
+      "Bash(docker compose *)",
+      "Bash(bash scripts/check-test-lock.sh *)",
+      "Bash(python3 scripts/check-test-coverage-docs.py *)",
+      "Bash(python3 scripts/check-test-coverage-docs.py)"
+    ],
+    "ask": [
+      "Edit(./SPEC.md)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./backend/pom.xml)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./backend/.env)",
+      "Edit(./.env)",
+      "Edit(./.github/**)",
+      "Edit(./scripts/**)",
+      "Edit(./.claude/settings.json)",
+      "Bash(git push origin main)",
+      "Bash(git push origin main *)",
+      "Bash(git push origin HEAD:main *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push --force-with-lease *)",
+      "Bash(git reset --hard *)",
+      "Bash(git rebase *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr edit *)",
+      "Bash(gh label *)",
+      "Bash(gh api *)",
+      "Bash(gh secret *)",
+      "Bash(gh repo *)"
+    ]
+  }
+}

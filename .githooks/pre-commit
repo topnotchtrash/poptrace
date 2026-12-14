@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Local secret scan before every commit. Enable once with:
+#   git config core.hooksPath .githooks
+# Requires gitleaks 8.19 or newer on PATH (brew install gitleaks).
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not installed, skipping local secret scan (CI still runs it)."
+  exit 0
+fi
+
+gitleaks git --pre-commit --staged --redact --no-banner

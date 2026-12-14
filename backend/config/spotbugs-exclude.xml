@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs exclusions. Every entry needs a comment explaining why.
+  Agents: do not add exclusions to make a PR pass. Fix the code or flag it in the PR.
+-->
+<FindBugsFilter>
+    <!-- Spring injects collaborators; exposing/storing mutable references is expected in beans. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+        <Source name="~.*(Controller|Config|Configuration)\.java"/>
+    </Match>
+</FindBugsFilter>

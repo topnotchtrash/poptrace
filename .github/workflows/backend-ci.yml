@@ -1,0 +1,133 @@
+name: backend-ci
+
+# Pull requests only: the agent opens a draft PR at the start of each spec, so every
+# push is checked once (a separate push trigger would run everything twice).
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths:
+      - "backend/**"
+      - "scripts/**"
+      - "test-coverage/**"
+      - ".github/workflows/backend-ci.yml"
+
+# A newer push to the same branch cancels the older run (saves minutes).
+concurrency:
+  group: backend-ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  # Every push to the PR: formatting, compile, unit tests. Must stay under a few minutes.
+  fast:
+    name: fast checks (format, compile, unit tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Formatting
+        run: mvn -B -ntp spotless:check
+      - name: Compile and unit tests
+        run: mvn -B -ntp test
+
+  # The heavier gates, after the fast checks pass.
+  full:
+    name: full checks (integration, static analysis, mutation, licenses)
+    needs: fast
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Integration tests (Testcontainers, real Postgres)
+        run: mvn -B -ntp verify
+      - name: SpotBugs
+        run: mvn -B -ntp -DskipTests spotbugs:check
+      - name: Mutation testing (domain package)
+        run: mvn -B -ntp test-compile pitest:mutationCoverage
+      - name: Dependency licenses
+        run: mvn -B -ntp -DskipTests license:add-third-party
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: backend-reports
+          path: |
+            backend/target/surefire-reports/
+            backend/target/failsafe-reports/
+            backend/target/pit-reports/
+            backend/target/spotbugsXml.xml
+            backend/target/generated-sources/license/THIRD-PARTY.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Enforces tests-first commit order.
+  test-lock:
+    name: TDD test-lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Check red/green commit order
+        env:
+          ALLOW_TEST_CHANGES: ${{ contains(github.event.pull_request.labels.*.name, 'test-change-approved') }}
+        run: >
+          bash scripts/check-test-lock.sh
+          "${{ github.event.pull_request.base.sha }}"
+          "${{ github.event.pull_request.head.sha }}"
+
+  # Every test must be described in test-coverage/, and nothing described may be missing.
+  coverage-docs:
+    name: test-coverage docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check test-coverage docs match the tests
+        run: python3 scripts/check-test-coverage-docs.py
+
+  # Static security scan.
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: semgrep/semgrep
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+      - name: Semgrep scan
+        run: >
+          semgrep scan
+          --config p/java
+          --config p/owasp-top-ten
+          --config p/secrets
+          --error
+          --metrics=off
+          backend

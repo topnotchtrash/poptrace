@@ -2,7 +2,7 @@
 # Values come from .env (copy .env.example to .env first). Never commit .env.
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     container_name: poptrace-postgres
     environment:
       POSTGRES_DB: ${DB_NAME:-poptrace}

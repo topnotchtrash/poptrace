@@ -41,7 +41,7 @@ jobs:
           -Dformats=HTML,JSON
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: dependency-check-report
           path: backend/target/dependency-check-report.*

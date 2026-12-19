@@ -23,7 +23,7 @@
         <!-- Quality tooling versions (Dependabot keeps these current) -->
         <spotless.version>3.12.0</spotless.version>
         <spotbugs-plugin.version>4.10.5.0</spotbugs-plugin.version>
-        <pitest.version>1.30.2</pitest.version>
+        <pitest.version>1.31.0</pitest.version>
         <pitest-junit5.version>1.2.3</pitest-junit5.version>
         <license-plugin.version>2.10.1</license-plugin.version>
 

@@ -57,22 +57,22 @@ The first time you open Claude Code here it asks you to trust the folder; the al
 
 ## One-time GitHub setup
 
-The repository is private on a free personal account. That means branch protection,
-rulesets, CodeQL and GitHub secret scanning are not available. Secrets are covered by
-gitleaks (CI on every push and PR, plus the local pre-commit hook).
+The repository is public, so branch protection, CodeQL, secret scanning and Actions minutes
+are free.
 
-1. Actions > `codeql` > "..." > **Disable workflow** (CodeQL needs a paid add-on on private
-   repositories).
-2. No enforced protection on `main`, so the merge rule is yours to keep: merge a PR only when
-   these checks are green: `fast checks (format, compile, unit tests)`,
+1. Settings > Code security: enable **Secret scanning** and **Push protection**, and use
+   **CodeQL default setup**. Keep the `codeql.yml` workflow disabled (Actions > `codeql` >
+   "..." > Disable workflow); running both conflicts.
+2. Settings > Branches: protect `main` and require a pull request. Mark `gitleaks` as a
+   required check. The backend checks (`fast checks (format, compile, unit tests)`,
    `full checks (integration, static analysis, mutation, licenses)`, `TDD test-lock`,
-   `test-coverage docs`, `Semgrep`, `gitleaks`. Backend checks only run when `backend/`,
-   `scripts/` or `test-coverage/` change, so a docs-only PR shows only `gitleaks`. Agents
+   `test-coverage docs`, `Semgrep`) only run when `backend/`, `scripts/` or `test-coverage/`
+   change, so a docs-only PR would wait on them forever if they were required. Until the
+   frontend workflow exists, leave them optional and merge only when they are green. Agents
    cannot push to `main` or merge (denied in `.claude/settings.json`).
 3. Create the label `test-change-approved` (only you apply it).
-4. Optional: add a free NVD API key as the repository secret `NVD_API_KEY` for the weekly
-   dependency audit.
-5. Watch Actions minutes: private repositories on the free plan have a monthly limit
-   (Settings > Billing). The `full checks` job (Testcontainers and PIT) is the main cost.
-6. If you upgrade to GitHub Pro or make the repo public: protect `main`, mark the checks above
-   as required, and (public only) re-enable `codeql` plus secret scanning and push protection.
+4. Add a free NVD API key (request one at nvd.nist.gov) as the repository secret
+   `NVD_API_KEY`. Without it the weekly dependency audit is rate limited and fails.
+5. Settings > General: enable **Automatically delete head branches**.
+6. Settings > Emails: enable **Block command line pushes that expose my email**, and use your
+   GitHub noreply address for commits in this repository.

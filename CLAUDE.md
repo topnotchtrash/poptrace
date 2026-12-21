@@ -16,7 +16,8 @@ return value, run parallel stacks, and see their day on a time-based canvas.
 
 ## How work flows
 
-- One agent, one spec at a time. Two runs a day (morning, evening). The human reviews each PR.
+- One agent, one spec at a time. One spec per day, started manually by the owner. The human
+  reviews each PR.
 - Planning: `/plan-spec NNN` drafts `docs/specs/NNN-*.md` from the backlog and `SPEC.md`. The
   owner approves it by merging. Never build a spec that is not merged.
 - Building: `/start-spec NNN` runs the full TDD flow below.
@@ -133,9 +134,9 @@ what. Do not guess at product decisions.
 
 ## Reviews
 
-- Each evening, `/code-review` runs on that day's changes only, with fresh context, before the
-  human's night review. Findings on already-merged code go to the top of the next morning's
-  queue as "fix first".
+- After each spec run, `/code-review` runs on that PR with fresh context before the owner
+  reviews it. Findings on already-merged code go to the top of the next day's queue as
+  "fix first".
 - Each weekend, `/weekend-review` runs a full-codebase review that checks: drift from `SPEC.md` and this file, duplication,
   security across the whole app, test quality and PIT scores, unused or outdated dependencies.
   Output is a report plus fix tickets; no automatic changes.

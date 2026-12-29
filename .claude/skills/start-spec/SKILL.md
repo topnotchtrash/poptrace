@@ -43,6 +43,8 @@ From the repo root: `python3 scripts/check-test-coverage-docs.py` and
 Commit any formatting changes as `style($ARGUMENTS): format`.
 
 ## 6. Finish
+- In `docs/specs/BACKLOG.md`, set this spec's Status to `done` (merging the PR is what makes
+  it true). Commit alone: `docs($ARGUMENTS): mark done in backlog`. Push.
 - Complete the PR template: risk tier, the criterion-to-test table, PIT score, dependencies
   added, anything not done or needing a decision.
 - `gh pr ready`, then report: PR link, what was built, what the owner should look at first.

@@ -43,13 +43,14 @@ From `backend/`:
 - `test-coverage/`: every test described in plain English; CI keeps it in sync.
 - `.claude/settings.json`: what Claude Code may do without asking, and what it may never do.
 
-Daily flow in Claude Code, from the repo root:
+Daily flow in Claude Code, from the repo root. One spec per day, started by you:
 
 | When | Command | Then |
 |---|---|---|
-| Before building a spec | `/plan-spec NNN` | Review and merge the spec PR |
-| Morning and evening runs | `/start-spec NNN` | Review and merge the build PR |
-| Before the night review | `/code-review` (your own skill) on that day's changes | Findings on merged code become "fix first" |
+| Start of the day | Review yesterday's build PR, merge it, then `git switch main && git pull` | The merged spec shows "done" in `BACKLOG.md` |
+| Next spec has no detailed file yet | `/plan-spec NNN` (NNN = first backlog row not done) | Review and merge the spec PR |
+| Build | `/start-spec NNN` in a fresh session | Come back when the PR is marked ready |
+| Before you review the build PR | `/code-review` on that PR | Findings on merged code become "fix first" |
 | Weekend | `/weekend-review` | Pick fix tickets for next week |
 
 The first time you open Claude Code here it asks you to trust the folder; the allow rules in

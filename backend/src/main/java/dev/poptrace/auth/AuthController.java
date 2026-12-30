@@ -6,6 +6,7 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -44,7 +45,7 @@ class AuthController {
             return error(HttpStatus.FORBIDDEN, "forbidden_origin");
         }
         Optional<RefreshTokens.Rotated> rotated =
-                refreshToken == null || refreshToken.isEmpty() ? Optional.empty() : refreshTokens.rotate(refreshToken);
+                StringUtils.hasLength(refreshToken) ? refreshTokens.rotate(refreshToken) : Optional.empty();
         if (rotated.isEmpty()) {
             return error(HttpStatus.UNAUTHORIZED, "unauthorized");
         }
@@ -65,7 +66,7 @@ class AuthController {
         if (!appOrigin.allows(origin)) {
             return error(HttpStatus.FORBIDDEN, "forbidden_origin");
         }
-        if (refreshToken != null && !refreshToken.isEmpty()) {
+        if (StringUtils.hasLength(refreshToken)) {
             refreshTokens.revokeFamilyOf(refreshToken);
         }
         return ResponseEntity.noContent()

@@ -12,7 +12,7 @@ first. Reorder only at the weekly check-in.
 | # | Spec | Tier | Needs | Status |
 |---|---|---|---|---|
 | 001 | Backend skeleton and CI | M | - | done |
-| 002 | OAuth login (Google, GitHub) and user records | H | 001 | detailed |
+| 002 | OAuth login (Google, GitHub) and user records | H | 001 | done |
 | 003 | API tokens (access + refresh), protect `/api/**` | H | 002 | detailed |
 | 004 | Stacks and push: create root task, push subtask with mandatory "where was I" | H | 003 | detailed |
 | 005 | Pop: DONE/DROPPED with return value, resume parent, show its note | H | 004 | |

@@ -8,7 +8,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.core.user.DefaultOAuth2User;
 
 /** The signed-in principal for plain OAuth2 logins, carrying the PopTrace user id. */
-public final class PopTraceOAuth2User extends DefaultOAuth2User {
+public final class PopTraceOAuth2User extends DefaultOAuth2User implements PopTraceUser {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -24,6 +24,7 @@ public final class PopTraceOAuth2User extends DefaultOAuth2User {
         this.userId = userId;
     }
 
+    @Override
     public UUID userId() {
         return userId;
     }

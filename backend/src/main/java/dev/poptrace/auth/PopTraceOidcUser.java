@@ -10,7 +10,7 @@ import org.springframework.security.oauth2.core.oidc.OidcUserInfo;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 
 /** The signed-in principal for OpenID Connect logins, carrying the PopTrace user id. */
-public final class PopTraceOidcUser extends DefaultOidcUser {
+public final class PopTraceOidcUser extends DefaultOidcUser implements PopTraceUser {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -26,6 +26,7 @@ public final class PopTraceOidcUser extends DefaultOidcUser {
         this.userId = userId;
     }
 
+    @Override
     public UUID userId() {
         return userId;
     }
